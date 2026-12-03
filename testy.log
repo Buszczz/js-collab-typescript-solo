@@ -1,0 +1,93 @@
+> tsc -p tsconfig.json
+kod wyjścia tsc: 0 (0 = zero błędów kompilacji)
+Powstałe pliki: App.js engine.js 
+
+RAPORT Z TESTÓW – Ucieczka z serwerowni (TypeScript)
+======================================================================
+Data uruchomienia : 2026-12-03T13:35:55.998Z
+Node              : v22.23.5
+Pliki testowane   : engine.js, App.js (skompilowane z engine.ts, App.ts przez tsc Version 6.0.3)
+
+[PASS] Test 1: Nie da się wyjść za lewą ścianę
+       - komunikat: "Ściana! Nie możesz tam przejść.", pokój=1, energia=10
+[PASS] Test 2: Karty nie da się wziąć dwa razy
+       - komunikat: "Tutaj nie ma karty do zabrania.", energia dalej 9
+[PASS] Test 3: Naprawa zasilania
+       - komunikat: "Montujesz bezpiecznik. Zasilanie wróciło!", zasilanie=true, bezpiecznik=false, energia=5
+[PASS] Test 4: Zapis i wczytanie po odświeżeniu strony
+       - zapis: {"wersja":1,"stan":{"pokoj":3,"energia":6,"karta":true,"bezpiecznik":true,"zasilanie":false,"koniec":false,"wygrana":false}}
+       - po "F5" i wklejeniu stan identyczny jak przed: {"pokoj":3,"energia":6,"karta":true,"bezpiecznik":true,"zasilanie":false,"koniec":false,"wygrana":false}
+       - okienko prompt wywołane 1x z napisem: "Wklej zawartość postep.json"
+[PASS] Test 5: Ucięty tekst zapisu
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. To nie jest poprawny JSON (może tekst jest urwany?): Expected property name or '}' in JSON at position 1 (line 1 column 2) Stan gry bez zmian."
+[PASS] Test 6: Zła wersja zapisu
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Nieobsługiwana wersja zapisu: 99 (oczekiwana: 1). Stan gry bez zmian."
+[PASS] Test 7: Energia wpisana jako tekst
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Niepoprawny stan: pole "energia" musi być liczbą całkowitą od 0 do 10. Stan gry bez zmian."
+[PASS] Test 8: Kliknięcie „Anuluj” w okienku
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Import anulowany. Stan gry bez zmian."
+       - sprawdzone zarówno przez g(12) z Anuluj, jak i gra.importuj(null)
+[PASS] Test 9: Pusty tekst
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Nie podano tekstu do importu. Stan gry bez zmian."
+[PASS] Test 10: Pokój, którego nie ma
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Niepoprawny stan: pole "pokoj" musi być numerem istniejącego pokoju (1–4). Stan gry bez zmian."
+[PASS] Test 11: Dane, które się wykluczają
+       - import zwrócił false, stan bez zmian, komunikat: "Import odrzucony. Niepoprawny stan: bezpiecznik nie może być jednocześnie w plecaku i zamontowany. Stan gry bez zmian."
+[PASS] Test 12: Dopisane obce pole
+       - zapis wczytany, w stanie jest dokładnie 7 znanych pól, pola "hack" nie ma (też w ponownym eksporcie)
+[PASS] Test 13: Wygrana na ostatniej energii
+       - energia=0, wygrana=true, na ekranie jest WYGRANA i nie ma PRZEGRANA
+[PASS] Test 14: Przegrana
+       - energia=0, koniec=true, wygrana=false, na ekranie PRZEGRANA
+[PASS] Test 15: Po końcu gry nic się nie zmienia
+       - po wygranej g(1) i g(6) nic nie zmieniają, g(11) eksportuje, g(13) zaczyna od początku (energia 10)
+[PASS] Test 16: Funkcja reguł nie zmienia oryginału
+       - wejście zamrożone (Object.freeze) – funkcja go nie dotknęła, nowy stan jest osobnym obiektem
+[PASS] Test 17: Menu numerowane
+       - g() pokazuje menu, g(99): "Nie ma pozycji 99. Wybierz numer od 1 do 13 albo wpisz g(), aby zobacz", pełna gra → WYGRANA, energia 3
+[PASS] Test 18: Czyszczenie konsoli
+       - po każdym g(n): console.clear → menu → wynik polecenia
+[PASS] Test 19: Historia komend
+       - historia: 1. lewo – odmowa | 2. karta – wykonano
+[PASS] Test 20: Nieznane polecenie
+       - komunikat: "Nieznana komenda "skok". Wpisz gra.pomoc(), aby zobaczyć listę."
+[PASS] Test D1: stanPoczatkowy() daje niezależne obiekty
+       - a !== b, zmiana a.energia nie zmienia b.energia
+[PASS] Test D2: Pełne przejście gry i walidacja stanu na każdym kroku
+       - po każdym z 7 kroków czyStan() zwraca true
+[PASS] Test D3: Odmowy są bezpłatne (ściana, brak przedmiotu, złe polecenie)
+       - 6 odmów z rzędu, energia nadal 10
+[PASS] Test D4: Eksport → import → eksport daje identyczny tekst
+       - tekst zapisu po 'przeniesieniu' jest bajt w bajt taki sam
+[PASS] Test D5: Odrzucane dziwne dane wejściowe (null, tablica, liczba, brakujące pole, sprzeczny koniec)
+       - 18 różnych błędnych zapisów odrzuconych, stan gry nietknięty
+[PASS] Test D6: Skompilowane pliki nie używają eval ani Function
+       - brak eval() i new Function()
+[PASS] Test D7: index.html ładuje skrypty w dobrej kolejności i pliki istnieją
+       - kolejność: engine.js → App.js (oba z defer)
+
+======================================================================
+PODSUMOWANIE: 27/27 testów zaliczonych, 0 niezaliczonych
+WYNIK: WSZYSTKO DZIAŁA
+======================================================================
+
+##### KROK 3: TEST W PRAWDZIWEJ PRZEGLĄDARCE (Chromium, index.html z pliku) #####
+Strona index.html otwarta z pliku (file://) w prawdziwym Chromium: 157.0.8103.78
+Błędy JavaScript przy ładowaniu: brak
+Początek konsoli:
+   UCIECZKA Z SERWEROWNI. Zasilanie awaryjne wystarczy na 10 tur.
+   Każdy udany ruch i akcja kosztują 1 energię, odmowy są bezpłatne. Pełna lista poleceń: gra.pomoc()
+   Jesteś w recepcji. Na biurku leży karta dostępu.
+Przejście całej gry g(3),g(2),g(4),g(2),g(5),g(2),g(6). Ostatnie wpisy w konsoli:
+   Pozostała energia: 4/10
+   console.clear
+   Drzwi się otwierają! Uciekasz z serwerowni!
+   Pozostała energia: 3/10
+   WYGRANA! Drzwi otwarte. Możesz wrócić do domu.
+Eksport po wygranej: {"wersja":1,"stan":{"pokoj":4,"energia":3,"karta":true,"bezpiecznik":false,"zasilanie":true,"koniec":true,"wygrana":true}}
+   (okienko prompt: "Wklej zawartość postep.json")
+Po odświeżeniu (F5) i wklejeniu zapisu importuj() zwróciło: true
+Status po imporcie: {"pokoj":4,"energia":3,"karta":true,"bezpiecznik":false,"zasilanie":true,"koniec":true,"wygrana":true}
+Import urwanego JSON "{" zwrócił: false
+Błędy JavaScript łącznie: brak
+WYNIK TESTU W PRZEGLĄDARCE: OK
